@@ -1,0 +1,12 @@
+3
+Error div by zero
+true
+Ok [(a,1) (b,2)]
+Error b
+[(a,2) (b,1)]
+Ok [3]
+Error underflow
+[1 2 3]
+Error overdraft
+Error negative
+7

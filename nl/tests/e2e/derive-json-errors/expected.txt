@@ -1,0 +1,12 @@
+Error: expected int
+Error: point: missing field y
+Ok 3
+Error: point: expected object
+Error: shape: unknown constructor Square
+Error: shape: wrong number of arguments for Circle
+Error: shape: wrong number of arguments for Circle
+Ok
+Error: expected float
+Ok
+Error: shape: expected constructor
+Error: shape: expected constructor

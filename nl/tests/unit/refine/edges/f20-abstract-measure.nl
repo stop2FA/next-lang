@@ -1,0 +1,10 @@
+(module C
+  (sig (type t)
+    (measure q ((c : t)) : int)
+    (val mk : (-> (n : int) t))
+    (val get : (-> (c : t) int)))
+  (type t (record (left : int)))
+  (measure q ((c : t)) : int (match c ({left} left)))
+  (fn mk ((n : int)) : t {left n})
+  (fn get ((c : t)) : int (. c left)))
+(fn f ((u : unit)) : {r : int | (= (C.q (C.mk 5)) 5)} 0)

@@ -1,0 +1,1 @@
+(val pure1 : (-> int int) (pure))

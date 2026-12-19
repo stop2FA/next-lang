@@ -1,0 +1,50 @@
+HTTP/1.1 200 OK
+content-type: text/plain; charset=utf-8
+content-length: 57
+
+target /a/b/?x=1&y path a/b via* [1.1 a,1.0 b] via? 1.1 a
+HTTP/1.1 200 OK
+content-type: text/plain; charset=utf-8
+content-length: 41
+
+target /a/b?x=1&y path a/b via* [] via? -
+HTTP/1.1 200 OK
+content-type: text/plain; charset=utf-8
+content-length: 33
+
+target //x/ path x via* [] via? -
+HTTP/1.1 206 Partial Content
+content-type: text/plain
+content-length: 4
+
+part
+HTTP/1.1 308 Permanent Redirect
+location: /new/
+content-length: 0
+
+HTTP/1.1 200 OK
+content-type: text/plain; charset=utf-8
+content-length: 35
+
+target /old path old via* [] via? -
+HTTP/1.1 420 
+content-type: text/plain
+content-length: 17
+
+enhance your calm
+HTTP/1.1 200 OK
+content-type: text/plain; charset=utf-8
+content-length: 39
+
+open-dir? Some: hello from the fixture
+HTTP/1.1 200 OK
+content-type: text/plain; charset=utf-8
+content-length: 14
+
+open-dir? None
+HTTP/1.1 200 OK
+content-type: text/plain; charset=utf-8
+content-length: 18
+
+background ticks 1
+exit 0

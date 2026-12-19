@@ -1,0 +1,51 @@
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 12
+
+["Todos",[]]
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 13
+
+["Created",1]
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 10
+
+["Done",1]
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 9
+
+["Stale"]
+HTTP/1.1 400 Bad Request
+content-type: application/json
+content-length: 47
+
+["Route-error","bad-params","id: expected int"]
+HTTP/1.1 404 Not Found
+content-type: application/json
+content-length: 37
+
+["Route-error","no-route","no route"]
+HTTP/1.1 405 Method Not Allowed
+content-type: application/json
+Allow: GET, HEAD, POST
+content-length: 57
+
+["Route-error","method-not-allowed","method not allowed"]
+HTTP/1.1 415 Unsupported Media Type
+content-type: application/json
+content-length: 77
+
+["Route-error","unsupported-media","expected Content-Type: application/json"]
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 47
+
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 47
+
+["Todos",[{"id":1,"title":"milk","done":true}]]
+exit 0

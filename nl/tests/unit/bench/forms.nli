@@ -1,0 +1,1 @@
+(val word-size : int (shim "Sys.word_size") (pure))

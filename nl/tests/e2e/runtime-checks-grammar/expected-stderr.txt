@@ -1,0 +1,1 @@
+nl: runtime check failed: main.nl:5:34: requires (and (<> k 0) (> (/ n k) 2) (small k) (in_range n))

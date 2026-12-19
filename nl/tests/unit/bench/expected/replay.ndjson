@@ -1,0 +1,7 @@
+{"task":"T01","model":"m-small","lang":"nl","iterations_to_green":1,"tokens":3622,"hidden_tests_pass":true}
+{"task":"T01","model":"m-small","lang":"ocaml","iterations_to_green":2,"tokens":null,"hidden_tests_pass":true}
+{"task":"T14","model":"m-small","lang":"nl","iterations_to_green":2,"tokens":null,"hidden_tests_pass":true}
+{"task":"T14","model":"m-small","lang":"ocaml","iterations_to_green":null,"tokens":null,"hidden_tests_pass":false}
+{"bar":{"model":"m-small","nl_median":1.5,"ocaml_median":5.5,"met":true,"tasks":2}}
+{"bar":{"model":null,"nl_median":1.5,"ocaml_median":5.5,"met":true,"tasks":2}}
+{"summary":{"cells":4,"errors":0,"results":"tree/RESULTS-2026-01-01.md","ok":true}}

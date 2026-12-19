@@ -1,0 +1,4 @@
+ok 81
+bad int abc
+out of range 70000
+ok 17

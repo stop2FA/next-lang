@@ -1,0 +1,14 @@
+(type cfg opaque)
+(type pending opaque)
+(type captured opaque)
+(type (charge s) opaque once)
+(type pay-err opaque)
+(val err-text : (-> pay-err string) (pure))
+
+(val create : (-> cfg Idem.key int (Outcome.t (charge pending) pay-err)))
+(val charge-id : (-> (c : (charge pending)) string) (pure) (borrow c) (audit "reads the id field; keeps no reference to the charge"))
+
+(val confirm : (-> cfg (charge pending) (result (charge captured) pay-err)))
+
+(val refund : (-> cfg (charge pending) (result unit pay-err)))
+(val receipt : (-> (charge captured) string) (pure))

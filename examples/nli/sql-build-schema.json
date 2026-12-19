@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "dialect": "mssql",
+  "tables": [
+    {
+      "name": "accounts",
+      "columns": [
+        {"name":"account_id","type":"int","null":false,"identity":true},
+        {"name":"email","type":"nvarchar","null":false,"identity":false},
+        {"name":"pass_hash","type":"varchar","null":false,"identity":false},
+        {"name":"active","type":"bit","null":false,"identity":false}
+      ],
+      "keys": [{"name":"pk_accounts","kind":"pk","columns":["account_id"]}],
+      "fks": [],
+      "checks": [],
+      "triggers": []
+    },
+    {
+      "name": "notebooks",
+      "columns": [
+        {"name":"notebook_id","type":"int","null":false,"identity":true},
+        {"name":"account_id","type":"int","null":false,"identity":false},
+        {"name":"title","type":"nvarchar","null":false,"identity":false}
+      ],
+      "keys": [{"name":"pk_notebooks","kind":"pk","columns":["notebook_id"]}],
+      "fks": [{"name":"fk_notebooks_account","columns":["account_id"],"table":"accounts","refcolumns":["account_id"]}],
+      "checks": [],
+      "triggers": []
+    },
+    {
+      "name": "notes",
+      "columns": [
+        {"name":"note_id","type":"int","null":false,"identity":true},
+        {"name":"notebook_id","type":"int","null":false,"identity":false},
+        {"name":"tag_id","type":"int","null":true,"identity":false},
+        {"name":"body","type":"nvarchar","null":false,"identity":false},
+        {"name":"pinned","type":"bit","null":false,"identity":false}
+      ],
+      "keys": [{"name":"pk_notes","kind":"pk","columns":["note_id"]}],
+      "fks": [
+        {"name":"fk_notes_notebook","columns":["notebook_id"],"table":"notebooks","refcolumns":["notebook_id"]},
+        {"name":"fk_notes_tag","columns":["tag_id"],"table":"tags","refcolumns":["tag_id"]}
+      ],
+      "checks": [],
+      "triggers": []
+    },
+    {
+      "name": "tags",
+      "columns": [
+        {"name":"tag_id","type":"int","null":false,"identity":true},
+        {"name":"name","type":"nvarchar","null":false,"identity":false}
+      ],
+      "keys": [{"name":"pk_tags","kind":"pk","columns":["tag_id"]}],
+      "fks": [],
+      "checks": [],
+      "triggers": []
+    }
+  ]
+}

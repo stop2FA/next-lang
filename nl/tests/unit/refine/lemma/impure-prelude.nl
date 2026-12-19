@@ -1,0 +1,5 @@
+(val garr : (array int) (Array.make 3 0))
+(fn poke ((u : int)) : unit (let ((b (Array.set? garr 0 u))) ()))
+(lemma sneaky ((n : int)) (ensures true) (poke n))
+(lemma sneaky_direct ((n : int)) (ensures true) (let ((b (Array.set? garr 0 n))) ()))
+(fn f ((n : int)) : int (do (sneaky n) (sneaky_direct n) 0))

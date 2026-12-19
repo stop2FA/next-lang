@@ -1,0 +1,56 @@
+{"dialect": "mssql", "describe_at": "2026-01-01T00:00:00Z", "database": "huts",
+ "queries": [
+  {"file": "partyAccount.sql", "name": "party-account",
+   "text": "select entry_ref, cash_fee, card_amount, logged_at from dbo.party_ledger where party_ref = @party",
+   "mode": "read", "target": null,
+   "params": [
+     {"name": "party", "typname": "uniqueidentifier", "precision": 0, "scale": 0, "maxlen": 0}],
+   "columns": [
+     {"name": "entry_ref", "typname": "uniqueidentifier", "notnull": true, "precision": 0, "scale": 0, "maxlen": 0},
+     {"name": "cash_fee", "typname": "money", "notnull": false, "precision": 0, "scale": 0, "maxlen": 0},
+     {"name": "card_amount", "typname": "float", "notnull": true, "precision": 0, "scale": 0, "maxlen": 0},
+     {"name": "logged_at", "typname": "datetime2", "notnull": false, "precision": 0, "scale": 7, "maxlen": 0}],
+   "conflicts": []},
+  {"file": "hutSketch.sql", "name": "hut-sketch",
+   "text": "select hut_id, sketch from dbo.huts where hut_id = @hutId",
+   "mode": "read", "target": null,
+   "params": [{"name": "hutId", "typname": "int", "precision": 0, "scale": 0, "maxlen": 0}],
+   "columns": [
+     {"name": "hut_id", "typname": "int", "notnull": true, "precision": 0, "scale": 0, "maxlen": 0},
+     {"name": "sketch", "typname": "varbinary", "notnull": false, "precision": 0, "scale": 0, "maxlen": -1}],
+   "conflicts": []},
+  {"file": "nightsByHut.sql", "name": "nights-by-hut",
+   "text": "select night, heated, warden_note, bed_fee, levy, opens_at from dbo.hut_nights where hut_id = @hutId and opens_at >= @after",
+   "mode": "read", "target": null,
+   "params": [
+     {"name": "hutId", "typname": "int", "precision": 0, "scale": 0, "maxlen": 0},
+     {"name": "after", "typname": "datetimeoffset", "precision": 0, "scale": 7, "maxlen": 0}],
+   "columns": [
+     {"name": "night", "typname": "date", "notnull": true, "precision": 0, "scale": 0, "maxlen": 0},
+     {"name": "heated", "typname": "bit", "notnull": true, "precision": 0, "scale": 0, "maxlen": 0},
+     {"name": "warden_note", "typname": "nvarchar", "notnull": false, "precision": 0, "scale": 0, "maxlen": 80},
+     {"name": "bed_fee", "typname": "decimal", "notnull": true, "precision": 19, "scale": 2, "maxlen": 0},
+     {"name": "levy", "typname": "decimal", "notnull": true, "precision": 19, "scale": 4, "maxlen": 0},
+     {"name": "opens_at", "typname": "datetimeoffset", "notnull": true, "precision": 0, "scale": 7, "maxlen": 0}],
+   "conflicts": []},
+  {"file": "settleStay.sql", "name": "settle-stay",
+   "text": "update dbo.stays set settled = @settled, balance = @balance where stay_id = @stayId",
+   "mode": "write", "target": "dbo.stays",
+   "params": [
+     {"name": "settled", "typname": "bit", "precision": 0, "scale": 0, "maxlen": 0},
+     {"name": "balance", "typname": "decimal", "precision": 19, "scale": 2, "maxlen": 0},
+     {"name": "stayId", "typname": "bigint", "precision": 0, "scale": 0, "maxlen": 0}],
+   "columns": null,
+   "conflicts": ["PK_stays", "UQ_stays_booking_ref", "IX_stays_lantern"]},
+  {"file": "holdBunks.sql", "name": "hold-bunks",
+   "text": "declare @free int = (select bunks - taken from dbo.rooms where room_id = @roomId);\nupdate dbo.rooms set taken = taken + @heads, held_until = @heldUntil where room_id = @roomId and @free >= @heads;\nselect @free as free_before, @@rowcount as held",
+   "mode": "batch", "target": "dbo.rooms",
+   "params": [
+     {"name": "roomId", "typname": "int", "precision": 0, "scale": 0, "maxlen": 0},
+     {"name": "heads", "typname": "smallint", "precision": 0, "scale": 0, "maxlen": 0},
+     {"name": "heldUntil", "typname": "datetime2", "precision": 0, "scale": 7, "maxlen": 0}],
+   "columns": [
+     {"name": "free_before", "typname": "int", "notnull": false, "precision": 0, "scale": 0, "maxlen": 0},
+     {"name": "held", "typname": "int", "notnull": false, "precision": 0, "scale": 0, "maxlen": 0}],
+   "conflicts": ["PK_rooms"]}
+ ]}

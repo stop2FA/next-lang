@@ -1,0 +1,7 @@
+(functor G ((X : (sig (val k : int)))) (sig (val k : int)) (val k : int 0))
+(module C (sig (val k : int)) (val k : int 1))
+(module B (G C))
+(functor F ((X : (sig (val k : {v : int | (> v 0)})))) (sig (val g : (-> (u : unit) int))) (fn g ((u : unit)) : int (/ 10 X.k)))
+(module A (F B))
+(fn main ((u : unit)) : int (A.g ()))
+(test "runs" (= (main ()) 5))

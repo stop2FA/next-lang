@@ -1,0 +1,1 @@
+(type mgr opaque (shim "Eio_unix.Process.mgr_ty Eio.Resource.t"))

@@ -1,0 +1,5 @@
+(sql-policy free
+  (dialect mssql)
+  (schema "free-schema.json")
+  (global "items" "a shared catalogue")
+  (global "kinds" "the catalogue's kinds"))

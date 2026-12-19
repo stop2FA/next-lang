@@ -1,0 +1,11 @@
+{"describe_at": "2026-01-01T00:00:00Z", "database": "shop",
+ "queries": [
+  {"file": "insertOrder.sql", "name": "insert-order",
+   "text": "insert into orders (invoice, total, placed_at) values (@invoice, @total, @placedAt)\nreturning id, created_at",
+   "mode": "write", "target": "orders",
+   "params": [{"name": "invoice", "typname": "text"}, {"name": "total", "typname": "numeric"}, {"name": "placedAt", "typname": "timestamptz"}],
+   "columns": [
+     {"name": "id", "typname": "int8", "notnull": true, "modifier": -1},
+     {"name": "created_at", "typname": "timestamptz", "notnull": true, "modifier": -1}],
+   "conflicts": ["orders_pkey", "orders_invoice_key"]}
+ ]}

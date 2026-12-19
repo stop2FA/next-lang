@@ -1,0 +1,7 @@
+(copy_files# ../../lib/https/https_origin.ml)
+
+(library
+ (name nl_rt_https)
+ (public_name nl_rt.https)
+ (wrapped false)
+ (libraries nl_rt nl_rt.web nl_rt.tls eio eio.unix unix tls tls-eio x509 ptime ptime.clock domain-name uri))

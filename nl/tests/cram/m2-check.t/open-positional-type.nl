@@ -1,0 +1,5 @@
+(module S (type t (| Red Blue)) (fn get ((x : string)) : int (String.length x)))
+(type t (| Red Green))
+(fn get ((x : int)) : int x)
+(open S)
+(fn use ((x : t)) : int (match x (Red (get 1)) (Green 2)))

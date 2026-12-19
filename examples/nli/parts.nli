@@ -1,0 +1,18 @@
+(type cfg opaque)
+(type supply-err opaque)
+(val err-text : (-> supply-err string) (pure))
+
+(type hold opaque)
+(val hold-ref : (-> hold string) (pure))
+(val hold-stock : (-> hold string) (pure))
+
+(type crate opaque once)
+(val unpack : (-> crate string))
+
+(val price : (-> cfg string (Outcome.t int supply-err)))
+
+(val reserve : (-> cfg Idem.key string (Outcome.t hold supply-err)))
+
+(val release : (-> cfg string (Outcome.t unit supply-err)))
+
+(val collect : (-> cfg string (Outcome.t crate supply-err)))

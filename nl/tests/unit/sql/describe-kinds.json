@@ -1,0 +1,13 @@
+{"describe_at": "2026-01-01T00:00:00Z", "database": "shop",
+ "queries": [
+  {"file": "bookSlot.sql", "name": "book-slot",
+   "text": "insert into bookings (ref, room, starts_at, ends_at) values (@ref, @room, @startsAt, @endsAt)",
+   "mode": "write", "target": "bookings",
+   "params": [{"name": "ref", "typname": "text"}, {"name": "room", "typname": "int4"},
+              {"name": "startsAt", "typname": "timestamptz"}, {"name": "endsAt", "typname": "timestamptz"}],
+   "columns": null,
+   "conflicts": [
+     {"name": "bookings_pkey", "kind": "pk", "columns": ["id"]},
+     {"name": "bookings_ref_key", "kind": "unique", "columns": ["ref"]},
+     {"name": "slot_excl", "kind": "exclusion", "columns": ["room", "expr"]}]}
+ ]}

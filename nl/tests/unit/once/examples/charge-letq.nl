@@ -1,0 +1,7 @@
+(fn checkout-forgets-refund ((cfg : Pay.cfg) (db : store) (c : cart))
+  : (result string (| (Refused Pay.pay-err) (Unknown Pay.pay-err) (Storage string) (Capture Pay.pay-err)))
+  (let? ((ch (Outcome.to-result (Pay.create cfg (charge-key c) (. c total))))
+         (_ (save-order db c (Pay.charge-id ch))))
+    (match (Pay.confirm cfg ch)
+      ((Ok done) (Ok (Pay.receipt done)))
+      ((Error e) (Error (Capture e))))))

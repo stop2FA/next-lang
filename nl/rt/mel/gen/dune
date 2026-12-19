@@ -1,0 +1,2 @@
+(executable (name gen))
+(copy_files# %{project_root}/lib/emit/rt_inline.ml)

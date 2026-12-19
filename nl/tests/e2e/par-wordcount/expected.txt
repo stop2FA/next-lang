@@ -1,0 +1,13 @@
+the 34
+and 16
+dog 12
+fox 12
+brown 11
+quick 9
+tree 8
+a 7
+cat 6
+oak 6
+lines 25
+words 192
+chars 861

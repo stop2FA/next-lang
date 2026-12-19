@@ -1,0 +1,2 @@
+(fn f ((a : (mutex int)) (b : (mutex int))) : int
+  (Mutex.with_lock a (lambda (x) (+ x (Mutex.with_lock b (lambda (y) y))))))

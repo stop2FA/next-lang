@@ -1,0 +1,5 @@
+(module K (type q (| Q)) (type a (| KA)))
+(type (box b) (gadt (C ((y : q)) (box q)) (D ((n : int)) (box int))))
+(type (expr x) (gadt (Int ((n : int)) (expr int)) (Bool ((b : bool)) (expr bool))))
+(fn ev ((e : (expr a))) : a (match e ((Int n) n) ((Bool b) b)))
+(fn idf ((x : a)) : a x)

@@ -1,0 +1,1 @@
+(val spawn : (-> Par.pool (-> unit a) (Par.promise a)) (shim "Nl_rt.Par.spawn"))

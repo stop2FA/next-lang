@@ -1,0 +1,5 @@
+(val counter : (ref int) (ref 0))
+(fn bump ((u : int)) : unit (set! counter (+ (deref counter) 1)))
+(lemma sneaky ((n : int)) (ensures true) (bump n))
+(lemma sneaky2 ((n : int)) (ensures true) (let ((v (deref counter))) ()))
+(fn f ((n : int)) : int (do (sneaky n) (deref counter)))

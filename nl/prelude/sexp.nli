@@ -1,0 +1,6 @@
+(type t (| (Atom string) (List (list t))) (shim "Sexplib0.Sexp.t"))
+(val to-string : (-> t string) (shim "Sexplib0.Sexp.to_string_hum") (pure))
+(example (= (Sexp.to-string (Sexp.List [(Sexp.Atom "a") (Sexp.Atom "b")])) "(a b)"))
+(val field? : (-> string (list t) (option t)) (shim "Nl_rt.Sexp_dec.field") (pure))
+(example (= (Sexp.field? "k" [(Sexp.List [(Sexp.Atom "k") (Sexp.Atom "1")]) (Sexp.List [(Sexp.Atom "k") (Sexp.Atom "2")])]) (Some (Sexp.Atom "1"))))
+(example (= (Sexp.field? "j" [(Sexp.List [(Sexp.Atom "k") (Sexp.Atom "1")])]) None))

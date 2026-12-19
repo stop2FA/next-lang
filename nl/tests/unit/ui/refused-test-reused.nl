@@ -1,0 +1,15 @@
+(type msg (| Inc Dec))
+(type world (record (n : int)))
+(fn init ((u : unit)) : (tuple world (list (Ui.fx msg))) (tuple {n 0} []))
+(fn update ((w : world) (m : msg)) : (tuple world (list (Ui.fx msg)))
+  (match m
+    (Inc (tuple {w with n (+ (. w n) 1)} []))
+    (Dec (tuple {w with n (- (. w n) 1)} []))))
+(fn view ((w : world)) : (Ui.node msg) (Ui.el "p" [] [(Ui.text (Int.to_string (. w n)))]))
+(fn subs ((w : world)) : (list (Ui.sub msg)) [])
+(fn twice ((u : unit)) : string
+  (let ((t0 (Ui.Test.start (Ui.make ~init:init ~update:update ~view:view ~subs:subs)))
+        (t1 (Ui.Test.send t0 Inc))
+        (t2 (Ui.Test.send t0 Inc))
+        (h (Ui.Test.html t2)))
+    (do (Ui.Test.stop t1) (Ui.Test.stop t2) h)))

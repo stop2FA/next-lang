@@ -1,0 +1,49 @@
+== start
+<div id="nl-app"><div><button id="inc">+</button><p id="count">0</p><p id="who">anné</p><p id="ticks">0</p><p id="hash">#/a</p><p id="body">loading</p><button id="load2">load 2</button><button id="load3">load 3</button><p id="err">idle</p><p id="online">online</p><form name="createElement"><input name="appendChild"></input><button>go</button></form></div></div>
+== end
+<div id="nl-app"><div><button id="inc">+</button><p id="count">1</p><p id="who">anné</p><p id="ticks">3</p><p id="hash">#/b</p><p id="body"><b>hé😀</b> len 7</p><button id="load2">load 2</button><button id="load3">load 3</button><p id="err">failed 3 Timeout 500</p><p id="online">online</p><form name="createElement"><input name="appendChild"></input><button>go</button><span>clicked</span></form></div></div>
+== log
+getItem token
+create div
+create button
+create p
+create p
+create p
+create p
+create p
+create button
+create button
+create p
+create p
+create form
+create input
+create button
+named form.appendChild
+named document.createElement
+sub+ hash
+sub+ online
+setTimeout 30000
+fetch GET /n?k=1
+fetch #1 GET /n?k=1
+replaceState /
+replace-url /
+create span
+setInterval 1000
+sub+ every:1000
+clearInterval
+sub- every:1000
+clearTimeout
+create b
+submit prevented true
+setTimeout 30000
+fetch GET /n?k=2
+fetch #2 GET /n?k=2
+clearTimeout
+err failed 2 Network TypeError
+fetch offline GET /n?k=2
+err failed 2 Offline; offline; fetches 2
+setTimeout 500
+fetch GET /n?k=3
+fetch #3 GET /n?k=3
+aborted /n?k=3
+err failed 3 Timeout 500

@@ -1,0 +1,11 @@
+GET /todos?limit=10 | - | -
+status: 0 todos
+POST /todos | application/json | {"title":"milk & \"honey\" ü"}
+status: created 1
+POST /todos/1/done | application/json | {}
+status: done 1
+status: already done
+status: bad parameters: id: expected int
+status: method not allowed
+status: server error
+status: unreadable reply

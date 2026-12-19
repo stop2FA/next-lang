@@ -1,0 +1,6 @@
+(type key opaque (shim "string") sendable (audit "immutable string"))
+(val of-parts : (-> (list string) key) (shim "Nl_rt.Idem.of_parts") (pure))
+(val to-text : (-> key string) (shim "Nl_rt.Idem.to_text") (pure))
+(example (= (Idem.to-text (Idem.of-parts ["a" "b"])) "52f8702592a5d6d4423c74c18283c2a3815c461244657412d6297bf83c0cf639"))
+(example (<> (Idem.to-text (Idem.of-parts ["a" "b"])) (Idem.to-text (Idem.of-parts ["ab"]))))
+(val pp-key : (-> Format.formatter key unit) (shim "Nl_rt.Idem.pp_key") (pure))

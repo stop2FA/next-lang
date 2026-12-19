@@ -1,0 +1,3 @@
+(type params (record (at : Instant.t) (post-id : int)))
+(type conflict (| Posts-pkey Posts-url-key))
+(val query : (Sql.query params unit (Sql.write conflict)) (countable))

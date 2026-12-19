@@ -1,0 +1,37 @@
+stored
+stored
+stored
+length 3
+find a@30 hit 1
+stored
+find b@41 miss
+find c@50 hit 3
+find a@105 miss
+length 2
+find d@139 hit 4
+length after sweep@130 1
+find d@140 miss
+length 0
+stored
+stored
+weight 7
+stored
+length 2 weight 6
+too-heavy
+length 2 weight 6
+fifo find a miss, find b hit 2
+pushed
+pushed
+full
+length 2
+pop 1
+pushed
+pop 2
+pop 3
+pop none
+length 4
+add 99 busy
+drained 10 11 20 21
+length 0
+add 99 queued
+length 1

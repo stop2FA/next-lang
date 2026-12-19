@@ -1,0 +1,3 @@
+(type params (record (party : string)))
+(type row (record (entry-ref : string) (cash-fee : (option string)) (card-amount : float) (logged-at : (option string))))
+(val query : (Mssql.query params row Sql.read))

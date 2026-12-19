@@ -1,0 +1,5 @@
+(val assoc? : (-> a (list (tuple a b)) (option b)) (shim "List.assoc") (catch))
+(val sub? : (-> string (~pos : int) (~len : int) (option string)) (shim "StringLabels.sub") (catch))
+(val nth! : (-> (list a) int (result a string)) (shim "List.nth") (catch string))
+(val read-line? : (-> unit (option string)) (shim "Stdlib.read_line") (catch))
+(val temp-file? : (-> (?temp_dir : string) string string (option string)) (shim "Filename.temp_file") (catch))

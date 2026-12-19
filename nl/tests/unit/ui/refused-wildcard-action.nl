@@ -1,0 +1,10 @@
+(type msg (| Inc Dec Reset))
+(type world (record (n : int)))
+(fn update ((w : world) (m : msg)) : (tuple world (list (Ui.fx msg)))
+  (match m
+    (Inc (tuple {w with n (+ (. w n) 1)} []))
+    (_ (tuple w []))))
+(fn view ((w : world)) : (Ui.node msg) (Ui.text (Int.to_string (. w n))))
+(fn subs ((w : world)) : (list (Ui.sub msg)) [])
+(fn program ((u : unit)) : (Ui.program world msg)
+  (Ui.make ~init:(lambda ((u : unit)) (tuple {n 0} [])) ~update:update ~view:view ~subs:subs))

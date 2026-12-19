@@ -1,0 +1,1 @@
+(val run : (-> (sendable (-> Bounded.stamp Req.text Html.t)) unit) (audit "only calls the handler for its fixed requests and prints the pages; nothing is stored or sent"))

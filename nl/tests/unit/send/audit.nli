@@ -1,0 +1,2 @@
+(val safe : (-> int int) sendable (audit "pure arithmetic, no hidden state"))
+(val raw : (-> int int))

@@ -1,0 +1,10 @@
+GET /0/0/0.png?v=2 HTTP/1.1
+POST /v1/chat HTTP/1.1
+Done 200 tile /0/0/0.png?v=2
+Done 201 {"len":10}
+Refused Quota-exhausted
+trust store: not installed (under test: call Https.Test.install)
+Done 200 tile /installed
+exit 0
+unmarked exit 2
+nl: Https.Test.client: only under nl test

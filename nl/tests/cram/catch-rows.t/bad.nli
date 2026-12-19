@@ -1,0 +1,7 @@
+(val a : (-> string (result int (| Not_found))) (catch Not_found) (pure))
+(val b : (result int (| Not_found)) (catch Not_found))
+(val c : (-> string (result int (| Stack_overflow))) (catch Stack_overflow))
+(val d : (-> string (result int (| (Failure string)))) (catch Not_found))
+(val e : (-> string {r : (result int (| Not_found)) | true}) (catch Not_found))
+(val f : (-> (-> int int) (result int (| (Failure string)))) (catch Failure))
+(val g : (-> string (result int (| (E (list int))))) (catch (E "Mylib.E")))

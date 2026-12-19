@@ -1,0 +1,8 @@
+{"describe_at": "2026-01-01T00:00:00Z", "database": "blog",
+ "queries": [
+  {"file": "tags.sql", "name": "tags", "text": "select id, tag_ids from posts", "mode": "read", "target": null,
+   "params": [], "columns": [{"name": "id", "typname": "int4", "notnull": true, "modifier": -1},
+                             {"name": "tag_ids", "typname": "_int4", "notnull": false, "modifier": -1}], "conflicts": []},
+  {"file": "count.sql", "name": "count", "text": "select count(*) as n from posts", "mode": "read", "target": null,
+   "params": [], "columns": [{"name": "n", "typname": "int8", "notnull": false, "modifier": -1}], "conflicts": []}
+ ]}

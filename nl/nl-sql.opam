@@ -1,0 +1,9 @@
+opam-version: "2.0"
+name: "nl-sql"
+version: "0.0"
+synopsis: "nl-sql: describes Postgres query files for nl sql-gen"
+maintainer: "stop2FA"
+authors: [ "stop2FA" ]
+license: "GPL-3.0-or-later"
+depends: [ "ocaml" {>= "5.2"} "dune" {>= "3.8"} "nl" "pgx" "pgx_unix" "cmdliner" "yojson" ]
+build: [ "dune" "build" "-p" name "-j" jobs ]

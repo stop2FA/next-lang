@@ -1,0 +1,4 @@
+(library
+ (name nl_rt_tds)
+ (public_name nl_rt.tds)
+ (libraries eio eio.unix unix tls tls-eio x509 ca-certs ptime ptime.clock domain-name ipaddr mirage-crypto-rng mirage-crypto-rng.unix nl_rt.tls))

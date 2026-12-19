@@ -1,0 +1,47 @@
+(library (name nl_rt) (public_name nl_rt) (libraries unix yojson sexplib0 qcheck-core domainslib))
+
+; the runtime's identity, compared by `nl build --native` against the copy the compiler embeds
+; (lib/build/dune). Every .ml, .mli and dune file of the native runtime as dune sees it here (so https/https_origin.ml,
+; copied from lib/https, counts, its leading line directive dropped by gen_rt_id); nl/rt/mel (melange only) is not part
+; of it. The directory list below is written out by hand: the unit test "build-native: the runtime-id is BLAKE2b-256
+; ..." recomputes the id from the source tree nl/rt and fails when a subdirectory is missing here or a file of another
+; type (a C stub, say) appears; .md notes are not hashed.
+(rule
+ (target runtime-id)
+ (deps
+  dune
+  (glob_files *.ml)
+  (glob_files *.mli)
+  (glob_files eio/*.ml)
+  (glob_files eio/*.mli)
+  eio/dune
+  (glob_files https/*.ml)
+  (glob_files https/*.mli)
+  https/dune
+  (glob_files mssql/*.ml)
+  (glob_files mssql/*.mli)
+  mssql/dune
+  (glob_files regex/*.ml)
+  (glob_files regex/*.mli)
+  regex/dune
+  (glob_files sql/*.ml)
+  (glob_files sql/*.mli)
+  sql/dune
+  (glob_files tds/*.ml)
+  (glob_files tds/*.mli)
+  tds/dune
+  (glob_files tls/*.ml)
+  (glob_files tls/*.mli)
+  tls/dune
+  (glob_files web/*.ml)
+  (glob_files web/*.mli)
+  web/dune)
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:../gen/gen_rt_id.exe} %{deps}))))
+
+(install
+ (section lib)
+ (package nl_rt)
+ (files runtime-id))

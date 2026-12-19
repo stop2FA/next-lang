@@ -1,0 +1,3 @@
+(val getenv : (-> string (result string (| Not_found))) (shim "Sys.getenv") (catch Not_found))
+(val to-int : (-> string (result int (| (Failure string)))) (shim "Stdlib.int_of_string") (catch Failure))
+(val unlink : (-> string (result unit (| (Unix_error string string string)))) (shim "Unix.unlink") (catch Unix_error))

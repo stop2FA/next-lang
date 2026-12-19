@@ -1,0 +1,13 @@
+{ flour = 1.2500; hydration = 0.7000; hours = 1.500000 }
+0.8750
+1.500000
+refused
+0.6000
+480
+bake at minute 480
+bake at minute 525
+no slot
+0.49
+{"flour":"1.2500","hydration":"0.7000","hours":"1.500000"}
+{ flour = 0.6000; hydration = 0.7500; hours = 2.000000 }
+Error: expected a decimal with at most 4 fraction digits

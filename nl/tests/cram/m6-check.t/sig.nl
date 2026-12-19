@@ -1,0 +1,6 @@
+(module Counter (sig (type t sendable) (val make : (-> int t)))
+  (type t (record (mutable n : int)))
+  (fn make ((n : int)) : t {n n}))
+(module Cached (sig (val f : (sendable (-> int int))))
+  (val cache : (Hashtbl.t string int) (Hashtbl.create 1))
+  (fn f ((x : int)) : int (+ x (Hashtbl.length cache))))

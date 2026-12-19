@@ -1,0 +1,42 @@
+Some "a\nb\n"
+Some "c\n"
+true
+None
+Ok [f;g]
+Ok true
+Ok true
+None
+Ok false
+f
+None
+Symlink
+File
+Directory
+None
+4
+None
+Some "b\n"
+Some "a"
+Some ""
+Absent
+Unreadable
+2;4;6
+Some 7
+None
+Some "a\nb\n"
+No-entry
+Errno Is a directory
+Not-dir
+Some "mtime"
+No-entry
+true true
+Outside
+none
+none
+none
+Some "a\nb\n"
+ok
+Ok
+No-entry
+Ok ()
+Ok ()

@@ -1,0 +1,40 @@
+Copyright (c) 2026 stop2FA
+
+The code and text written for this repository are under GPL-3.0-or-later or MIT, split as listed below.
+One file also holds third-party portions under their own licence (see "Third-party portions"). The full
+licence texts are in LICENSES/.
+
+GPL-3.0-or-later (LICENSES/GPL-3.0-or-later.txt): the compiler, checker and tools
+  nl/bin/
+  nl/lib/        (except the files listed under MIT below)
+  nl/gen/
+  nl/sql-tool/
+  nl/tests/
+  nl/dune-project, nl/nl.opam, nl/nl-sql.opam
+
+MIT (LICENSES/MIT.txt): everything that ends up inside a compiled program, and the spec
+  nl/rt/                         the runtime library (nl_rt), except the third-party portions named below
+  nl/prelude/                    the prelude signatures and prelude.nl
+  nl/nl_rt.opam
+  examples/
+  spec/
+  nl/lib/emit/rt_inline.ml       runtime text inlined into emitted modules
+  nl/lib/emit/rt_inline_eio.ml   runtime text inlined into emitted modules
+  nl/lib/emit/dune_gen.ml        dune project files written around emitted code
+  nl/lib/sql/sql_text.ml         the compiler's verbatim copy of the runtime SQL lexer
+  nl/lib/https/https_origin.ml   the Https origin grammar, copied into nl_rt.https
+  Each of these five files carries an SPDX-License-Identifier: MIT line.
+  README.md, LICENSE (this map) and .gitignore at the top of the repository
+
+Third-party portions
+  nl/rt/sql/nl_rt_sql_io.ml holds portions adapted from pgx (https://github.com/arenadotio/pgx), which is
+  distributed under the GNU LGPL with the OCaml linking exception. The pgx opam file gives the licence as
+  "LGPL-2.0-only with OCaml-LGPL-linking-exception"; the pgx source file headers say "GNU Library General
+  Public License as published by the Free Software Foundation; either version 2 of the License, or (at your
+  option) any later version". Those portions remain under the pgx licence; its text, as shipped with pgx, is
+  in LICENSES/LGPL-2.0-with-OCaml-linking-exception.md. The two portions are marked in the file by "BEGIN portion
+  adapted from pgx" and "END portion adapted from pgx" comments, and its header names them and their copyright
+  holders; everything outside them is under MIT. The nl_rt package licence is therefore
+  "MIT AND LGPL-2.0-only WITH OCaml-LGPL-linking-exception".
+
+Output of the compiler, including any code it emits or expands into a program, is not covered by the GPL and may be used under the MIT licence.

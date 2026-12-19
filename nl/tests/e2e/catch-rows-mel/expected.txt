@@ -1,0 +1,2 @@
+to-int 42: Ok 42
+to-int x: Error

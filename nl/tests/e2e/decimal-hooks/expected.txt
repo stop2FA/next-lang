@@ -1,0 +1,12 @@
+{ mass = 0.500000; rate = 23.4500 }
+{"mass":"0.500000","rate":"23.4500"}
+{ mass = 0.500000; rate = 23.4500 } 500000 234500
+{ mass = 12.000000; rate = 0.1000 } 12000000 1000
+{ mass = 1.005000; rate = 1.0000 } 1005000 10000
+Error: expected a decimal with at most 6 fraction digits
+Error: expected a decimal with at most 6 fraction digits
+Error: expected a decimal with at most 6 fraction digits
+{ mass = 1.500000; rate = 2.0000 }
+((mass 0.500000) (rate 23.4500))
+true
+-1

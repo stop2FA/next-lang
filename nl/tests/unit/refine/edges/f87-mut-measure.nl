@@ -1,0 +1,10 @@
+(type t (record (mutable left : int)))
+(measure q ((c : t)) : int (match c ({left} left)))
+(fn f ((c : t)) : int
+  (requires (and (<= 0 (q c)) (<= (q c) 100)))
+  (let ((a (q c)))
+    (do (set! (. c left) (+ a 1))
+        (let ((b (q c)))
+          (if (= a b) 1 (/ 10 0))))))
+(fn main ((u : unit)) : int (f {left 5}))
+(test "runs" (= (main ()) 1))

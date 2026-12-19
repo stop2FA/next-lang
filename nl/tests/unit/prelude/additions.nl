@@ -1,0 +1,7 @@
+(test "List.cons" (= (List.cons 1 [2 3]) [1 2 3]))
+(test "List.stable_sort" (= (List.stable_sort compare [3 1 2]) [1 2 3]))
+(test "List.filteri" (= (List.filteri (lambda ((i : int) (x : int)) (> i 0)) [5 6 7]) [6 7]))
+(test "List.rev_append" (= (List.rev_append [1 2] [3]) [2 1 3]))
+(test "String.map" (= (String.map Char.uppercase_ascii "ab") "AB"))
+(test "String.mapi" (= (String.mapi (lambda ((i : int) (c : char)) (if (= i 0) (Char.uppercase_ascii c) c)) "ab") "Ab"))
+(test "compare" (= (compare 1 2) -1))

@@ -1,0 +1,3 @@
+(type params (record (ref : string) (room : int) (starts-at : Instant.t) (ends-at : Instant.t)))
+(type conflict (| Bookings-pkey Bookings-ref-key Slot-excl))
+(val query : (Sql.query params unit (Sql.write conflict)) (countable))

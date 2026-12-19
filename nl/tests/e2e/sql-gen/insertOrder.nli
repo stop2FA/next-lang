@@ -1,0 +1,4 @@
+(type params (record (invoice : string) (total : string) (placed-at : Instant.t)))
+(type row (record (id : int) (created-at : Instant.t)))
+(type conflict (| Orders-pkey Orders-invoice-key))
+(val query : (Sql.query params row (Sql.write conflict)))

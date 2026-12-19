@@ -1,0 +1,11 @@
+Failed 3 out
+|err
+
+Ok hi
+Missing nl-no-such-program
+run Ok
+read o
+
+acquired 7
+Failed 124 |
+Signaled 9 o|

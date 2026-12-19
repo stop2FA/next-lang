@@ -1,0 +1,5 @@
+(fn twice ((n : {n : int | (and (<= 0 n) (<= n 1000))})) : int (ensures (= result (+ n n))) (+ n n))
+(lemma twice_nonneg ((n : {n : int | (and (<= 0 n) (<= n 1000))}) (l : (list int)) (k : int))
+  (ensures (>= (+ n n) 0))
+  (let ((a (List.length l)) (b (Int.abs k)) (t (twice n))) ()))
+(fn g ((n : {n : int | (and (<= 0 n) (<= n 1000))}) (l : (list int))) : int (do (twice_nonneg n l 3) (twice n)))

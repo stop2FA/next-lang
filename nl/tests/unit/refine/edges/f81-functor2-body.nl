@@ -1,0 +1,6 @@
+(functor F ((X : (sig (val k : int))) (Y : (sig (val j : int))))
+  (sig (val g : (-> (u : unit) {r : int | (> r 0)})))
+  (fn g ((u : unit)) : int 0))
+(module Z (sig (val k : int)) (val k : int 0))
+(module A (F Z Z))
+(fn main ((u : unit)) : int (/ 10 (A.g ())))

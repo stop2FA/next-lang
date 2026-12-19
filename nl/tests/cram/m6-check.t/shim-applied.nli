@@ -1,0 +1,1 @@
+(val spawn : (-> (-> unit a) a) (shim "Stdlib.Fun.id Domain.spawn"))

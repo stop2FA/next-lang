@@ -1,0 +1,51 @@
+tools search: select t.id, t.code, t.label, t.serviced_on from tools t where t.label ilike $1 escape '\' and t.retired_on is null order by t.code limit $2
+tools search params: needle,limit
+tools by-id: select t.id, t.code, t.label, t.serviced_on from tools t join shelves s on s.id = t.shelf_id where t.id = $1 and s.open
+tools by-id params: id
+tools due: select code, serviced_on from tools where retired_on is null order by serviced_on nulls first, code
+tools due params: (none)
+tools shelves: select s.name, count(t.id)::int4 as n from shelves s left join tools t on t.shelf_id = s.id group by s.name order by n desc, s.name
+tools shelves params: (none)
+rollcall roll: select s.booking_ref, s.sleepers, s.checked_in from stays s join rooms r on r.id = s.room_id join rota w on w.hut_id = r.hut_id and w.night = $1 where w.warden_id = $2 and r.hut_id = $3 and lower(s.nights) <= $1 and upper(s.nights) > $1 order by s.booking_ref
+rollcall roll params: night,rota.warden,hut_id
+booking offer: select h.name, h.night_fee from huts h join valleys v on v.id = h.valley_id where h.id = $1 and v.road_open and not exists (select 1 from closures c where c.hut_id = h.id and c.night >= $2 and c.night < $3)
+booking offer params: hut_id,arrive,leave
+booking open-stay: insert into stays (room_id, booking_ref, nights, sleepers, deposit) values ($1, $2, daterange($3, $4), $5, $6) returning stay_id, upper(nights) - lower(nights) as nights
+booking open-stay params: room_id,booking_ref,arrive,leave,sleepers,deposit
+booking leader: insert into leaders (email, name, last_room) values ($1, $2, $3) on conflict (email) do update set name = excluded.name, last_room = excluded.last_room
+booking leader params: email,name,last_room
+tools search-in needle=%3/4\%\_in\\%
+tools search-in limit=20
+rollcall roll-ask rota.warden=12
+rollcall roll-ask hut_id=3
+rollcall roll-ask night=2026-07-17
+booking offer-ask hut_id=3
+booking offer-ask arrive=2026-07-17
+booking offer-ask leave=2026-07-19
+booking stay-request room_id=31
+booking stay-request booking_ref=HB-0042
+booking stay-request arrive=2026-07-17
+booking stay-request leave=2026-07-19
+booking stay-request sleepers=4
+booking stay-request deposit=18.40
+booking leader email=leader@example.invalid
+booking leader name=R. Fell
+booking leader last_room=31
+decode tool-row Ok 7 DR-07 None 2026-11-09
+decode due-row Ok SW-02 None
+decode due-row Error Null-column code
+decode shelf-row Error Missing-column n
+decode shelf-row Error Bad-column n many
+decode offer Ok Scree Hut Donation
+decode offer Ok Scree Hut Per-night 18.40
+decode offer Error Bad-column night_fee expected a decimal with 2 fraction digits
+decode offer Error Null-column name
+decode offer Error Missing-column name
+decode stay-made Ok 88 nights 2
+decode stay-made Error Bad-column nights two
+decode roll-line Ok HB-0042 4 in
+decode roll-line Error Bad-column checked_in maybe
+escape-like 50\%\_off\\
+conflict stays_room_nights_excl Room-nights-excl
+conflict stays_booking_ref_key Ref-key
+conflict stays_sleepers_check None

@@ -1,0 +1,5 @@
+```ocaml
+type e = Empty | TooLong | NotANumber of string | OutOfRange of int
+
+let parse_age s = if s = "" then Error Empty else Ok (int_of_string s) + 1
+```

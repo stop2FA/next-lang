@@ -1,0 +1,6 @@
+(library
+ (name nl_rt_sql)
+ (public_name nl_rt.sql)
+ (wrapped false)
+ (libraries nl_rt nl_rt.eio nl_rt.tls eio eio.unix pgx unix threads.posix digestif kdf.pbkdf base64 eqaf
+  mirage-crypto-rng))

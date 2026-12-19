@@ -1,0 +1,5 @@
+(library
+ (name nl_rt_mssql)
+ (public_name nl_rt.mssql)
+ (wrapped false)
+ (libraries nl_rt nl_rt.eio nl_rt.tds eio eio.unix unix))

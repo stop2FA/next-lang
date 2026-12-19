@@ -1,0 +1,8 @@
+(sql-policy notes
+  (dialect mssql)
+  (schema "sql-build-schema.json")
+  (login "accounts" "account_id" (match "email" "@email") (match "pass_hash" "@pass_hash") (require "active" 1))
+  (tenant "accounts" "account_id")
+  (tenant "notebooks" "account_id")
+  (owned "notes" (via "notebook_id" "notebooks"))
+  (global "tags" "one tag list shared by every account"))

@@ -1,0 +1,16 @@
+You are writing one nl source file, solution.nl. The reference above is all the documentation you have.
+You cannot run anything; a harness checks your file and shows you the checker's output.
+
+=== Task ===
+`length : list a -> int`. Recursive, no library calls.
+=== end of task ===
+
+=== Your previous solution.nl (iteration 2) ===
+(fn …)
+=== end of previous file ===
+
+=== Output of `nl check --format text solution.nl` on it ===
+solution.nl:1:1 error …
+=== end of checker output ===
+Reply with the complete solution.nl in exactly one fenced code block (```nl ... ```).
+Give the whole file, not a diff or a fragment. You may add helper definitions.

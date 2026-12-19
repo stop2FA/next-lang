@@ -1,0 +1,5 @@
+(type nat {v : int | (<= 0 v)})
+(fn mk ((u : unit)) : (ref nat) (ref 3))
+(fn mka ((n : nat)) : (array nat) (Array.make n 0))
+(fn mkl ((u : unit)) : (list nat) [1 2])
+(fn mko ((u : unit)) : (option nat) (Some 1))

@@ -1,0 +1,2 @@
+(type row (record (n : (option int))))
+(val query : (Sql.query unit row Sql.read))

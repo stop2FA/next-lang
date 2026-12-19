@@ -1,0 +1,6 @@
+(type (t a) opaque (shim "Queue.t"))
+(val create : (-> unit (t a)) (shim "Queue.create"))
+(val push : (-> a (t a) unit) (shim "Queue.push"))
+(val length : (-> (t a) int) (shim "Queue.length"))
+(val pop? : (-> (t a) (option a)) (shim "Queue.pop") (catch))
+(val take! : (-> (t a) (result a string)) (shim "Queue.take") (catch string))

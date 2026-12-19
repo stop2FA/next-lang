@@ -1,0 +1,7 @@
+== html
+<div><button id="send" disabled>Send</button><p class="status">sent to 3 recipients</p></div>
+== log
+fetch #1 POST /api/bulk-email
+click #send: disabled
+== world
+ana@example.com,bo@example.com,cy@example.com: sent to 3 recipients

@@ -1,0 +1,4 @@
+getenv: Error Not_found
+to-int 42: Ok 42
+to-int x: Error Failure int_of_string
+unlink: Error Unix_error No such file or directory; unlink; no-such-file-catch-rows

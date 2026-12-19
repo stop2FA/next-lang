@@ -1,0 +1,1 @@
+update [dbo].[stays] set settled = @settled where stay_id = @stayId

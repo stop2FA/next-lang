@@ -1,0 +1,12 @@
+posts: select p.id, p.url, p.title, p.published_at, p.published_on, p.featured, p.ratio, p.price, count(c.id) as comments
+from posts p left join comments c on c.post_id = p.id
+where p.author = $1 and p.id > $2
+group by p.id
+order by p.id
+limit 20
+
+posts params: author,after
+insert-order: insert into orders (invoice, total, placed_at) values ($1, $2, $3)
+returning id, created_at
+insert-order params: invoice,total,placedAt
+row: 7 /2026/x (untitled) 19.99

@@ -1,0 +1,11 @@
+(type line (record (qty : int (lint-allow unrefined-int "fixture"))))
+(pred bounded ((ls : (list line)) (k : int)) (forall ((x : line)) ls (<= (. x qty) k)))
+(fn lem ((ls : (list line)) (k : int) (h : line)) : {r : (list line) | (bounded r k)}
+  (requires (bounded ls k))
+  (requires (<= (. h qty) k))
+  (:: h ls))
+(fn caller ((ls : (list line)) (k : int) (h : line)) : (list line)
+  (requires (bounded ls k))
+  (requires (<= (. h qty) k))
+  (let ((r (lem ls k h)))
+    (do (assert (= (len r) 0)) r)))

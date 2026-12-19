@@ -1,0 +1,7 @@
+(Node ([Leaf; (Node ([Leaf], 2))], 1))
+{ v = 1; kids = [{ v = 2; kids = [] }; { v = 3; kids = [{ v = 4; kids = [] }] }] }
+true true
+(R { body = (R { body = (Lit 7) }) })
+true true
+(NN [[NL; (NR (Ok NL))]; []; [(NA [|None; (Some (NAA [|[|NL|]|]))|]); (NR (Error NL))]])
+true true

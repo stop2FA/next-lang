@@ -1,0 +1,5 @@
+(type nat {v : int | (<= 0 v)})
+(fn app ((g : (-> (x : int) nat))) : nat (g 0))
+(fn good ((x : int)) : nat 1)
+(fn f ((u : unit)) : nat (app good))
+(fn h ((u : unit)) : nat (app (lambda ((x : int)) 1)))

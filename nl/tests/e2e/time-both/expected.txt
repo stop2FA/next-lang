@@ -1,0 +1,22 @@
+zone CST6CDT,M3.2.0,M11.1.0
+instant 2026-03-08T07:30:00Z
+in-zone 2026-03-08 01:30:00 -06:00
+civil 2026-03-08 02:30:00 gap 2026-03-08T08:30:00Z
+civil 2026-11-01 01:30:00 fold earliest 2026-11-01T06:30:00Z
+start-of-day 2026-03-08 2026-03-08T06:00:00Z
+split 2026-03-08 23
+split 2026-03-09 24
+duration PT1.500S ms 1500
+clamped 2026-01-31 +1 2026-02-28
+cents 1234.56
+div-floor 1000 3 333
+mul-div-floor 123456 7 100 some 8641
+idem abc 51a7665e5813a9b062fec96bb2aa4cf74c25df551affc387b90d06b00f0cc382
+idem a b\x1fc 805dec1e92e08509dc409acae55c79ed6624929d9df5d77a5eedd08e74fca741
+pre-1970 1969-12-31T23:59:59.500Z
+pre-1970 in-zone 1969-12-31 17:59:59 -06:00
+civil 1965-07-01 12:00:00 exact 1965-07-01T17:00:00Z
+duration -PT1.500S ms -1500
+pnl -12.34
+div-floor -7 2 -4
+within 1h: 30d no, 49.7d no, 59m yes

@@ -1,0 +1,7 @@
+(val getenv : (-> string (result string (| Not_found))) (shim "Sys.getenv") (catch Not_found))
+(val to-int : (-> string (result int (| (Failure string)))) (shim "Stdlib.int_of_string") (catch Failure))
+(val unlink : (-> string (result unit (| (Unix_error string string string)))) (shim "Unix.unlink") (catch Unix_error))
+(val read : (-> string (result string (| (Fs_not_found string) (Io string)))) (shim "Stdlib.Fun.id") (catch Fs_not_found Io))
+(val pop : (-> int (result int (| Empty Not_found))) (shim "Stdlib.Fun.id") (catch Not_found (Empty "Queue.Empty")))
+(val first : (-> (list int) (option int)) (shim "List.hd") (catch))
+(val each : (-> (-> int int) (list int) (result (list int) (| Not_found))) (shim "List.map") (catch Not_found))

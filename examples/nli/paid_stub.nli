@@ -1,0 +1,1 @@
+(val chat : (-> (~quota : Quota.t) string (result string string)) (shim "Paid_stub.chat") (paid 3))

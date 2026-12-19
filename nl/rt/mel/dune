@@ -1,0 +1,13 @@
+(library
+ (name nl_rt_mel)
+ (public_name nl_rt.mel)
+ (modes melange)
+ (wrapped false)
+ (optional)
+ (libraries melange.js)
+ (melange.compile_flags (:standard -warn-error +106))
+ (preprocess (pps melange.ppx)))
+
+(rule
+ (target nl_rt_core.ml)
+ (action (with-stdout-to %{target} (run %{exe:gen/gen.exe}))))

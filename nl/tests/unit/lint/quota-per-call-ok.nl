@@ -1,0 +1,5 @@
+(import P (ocaml "paid_stub.nli"))
+(fn f ((q : Quota.t) (s : string)) : (result string string)
+  (P.chat ~quota:q s))
+(fn g ((s : string)) : (result string string) (lint-allow quota-per-call "one-shot script, one call by design")
+  (P.chat ~quota:(Quota.make ~limit:5) s))

@@ -1,0 +1,9 @@
+captured ch-09b28def 1999
+refunded: database unavailable
+declined: amount over limit
+in doubt, retry with the same key: timeout after write
+captured ch-63f850f6 666
+capture failed: hold period expired
+stranded: database unavailable; refund failed: processor unavailable
+processor: authorised ch-09b28def, captured ch-09b28def, authorised ch-ff8fdaa0, released ch-ff8fdaa0, authorised ch-63f850f6 (reply lost), replayed ch-63f850f6, captured ch-63f850f6, authorised ch-2b5d0700, expired ch-2b5d0700, authorised ch-c7c3f55d
+orders: ord-1 ch-09b28def, ord-4 ch-63f850f6, ord-5 ch-2b5d0700

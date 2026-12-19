@@ -1,0 +1,8 @@
+(val init : int (shim "Nl_rt.Hash.init") (pure))
+(val fold-int : (-> int int int) (shim "Nl_rt.Hash.fold_int") (pure))
+(val fold-float : (-> int float int) (shim "Nl_rt.Hash.fold_float") (pure))
+(val fold-string : (-> int string int) (shim "Nl_rt.Hash.fold_string") (pure))
+(val fold-char : (-> int char int) (shim "Nl_rt.Hash.fold_char") (pure))
+(val fold-bool : (-> int bool int) (shim "Nl_rt.Hash.fold_bool") (pure))
+(val fold-unit : (-> int unit int) (shim "Nl_rt.Hash.fold_unit") (pure))
+(val finish : (-> int int) (shim "Nl_rt.Hash.finish") (pure))

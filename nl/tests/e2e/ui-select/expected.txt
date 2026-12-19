@@ -1,0 +1,8 @@
+== render: value "held" index 2 data "status=held" note ""
+<div id="nl-app"><div><form id="edit"><select id="status" name="status"><option>choose a status</option><option>Open</option><option>On hold</option><option>Closed</option></select><button>save</button></form><button id="clear">clear</button><p id="note"></p></div></div>
+== clear: value "" index 0 data "" note ""
+submit prevented true
+== refused: value "" index 0 data "" note "choose a status"
+== change: value "closed" index 3 data "status=closed" note "choose a status"
+== saved: value "closed" index 3 data "status=closed" note "saved closed"
+<div id="nl-app"><div><form id="edit"><select id="status" name="status"><option>choose a status</option><option>Open</option><option>On hold</option><option>Closed</option></select><button>save</button></form><button id="clear">clear</button><p id="note">saved closed</p></div></div>

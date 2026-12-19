@@ -1,0 +1,16 @@
+You are writing one OCaml source file, solution.ml. The reference above is all the documentation you have.
+You cannot run anything; a harness checks your file and shows you the checker's output.
+
+=== Task ===
+`length : list a -> int`. Recursive, no library calls.
+=== end of task ===
+
+=== Your previous solution.ml (iteration 2) ===
+let rec length l = …
+=== end of previous file ===
+
+=== Output of `ocamlfind ocamlopt -c solution.ml` on it ===
+File "solution.ml", line 1: Error …
+=== end of checker output ===
+Reply with the complete solution.ml in exactly one fenced code block (```ocaml ... ```).
+Give the whole file, not a diff or a fragment. You may add helper definitions.

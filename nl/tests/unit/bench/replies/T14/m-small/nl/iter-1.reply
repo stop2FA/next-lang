@@ -1,0 +1,2 @@
+I would define a variant type E with the four constructors and a function parse_age
+that checks the rules in order: empty, too long, not a number, out of range.

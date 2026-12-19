@@ -1,0 +1,2 @@
+(val getenv? : (-> string (option string)) (shim "Sys.getenv_opt") (effect ambient))
+(val argv-count : (-> unit int))

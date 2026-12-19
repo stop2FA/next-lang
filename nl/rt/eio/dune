@@ -1,0 +1,4 @@
+(library
+ (name nl_rt_eio)
+ (public_name nl_rt.eio)
+ (libraries nl_rt eio eio_main eio_posix eio.unix mtime unix))

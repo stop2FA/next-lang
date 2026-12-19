@@ -1,0 +1,13 @@
+(type pool opaque)
+
+(type out opaque)
+(type (conn s) opaque once)
+(type db-err opaque)
+(val err-text : (-> db-err string) (pure))
+(val acquire : (-> pool (conn out)))
+
+(val release : (-> pool (conn out) unit))
+
+(val discard : (-> pool (conn out) unit))
+(val query : (-> (c : (conn out)) string (result (list string) db-err)) (borrow c) (audit "runs the statement on the connection; keeps no reference to it"))
+(val healthy : (-> (c : (conn out)) bool) (borrow c) (audit "reads the connection's status; keeps no reference to it"))

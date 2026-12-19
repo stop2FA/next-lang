@@ -1,0 +1,3 @@
+(type params (record (settled : bool) (balance : Decimal.cents) (stay-id : int)))
+(type conflict (| Pk-stays Uq-stays-booking-ref Ix-stays-lantern))
+(val query : (Mssql.query params unit (Sql.write conflict)) (countable))

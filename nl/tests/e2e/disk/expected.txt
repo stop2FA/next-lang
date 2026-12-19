@@ -1,0 +1,8 @@
+put 1/2/3.png stored length 1 bytes 40
+put 1/2/4.png stored length 2 bytes 80
+put 1/2/5.png stored length 2 bytes 80
+put big too-heavy length 2 bytes 80
+put ../x error disk: bad key
+get 1/2/3.png none
+get 1/2/5.png some 40
+remake 50 length 1 bytes 40

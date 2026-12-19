@@ -1,0 +1,5 @@
+(module S (fn get ((x : string)) : int (String.length x)) (fn late ((x : string)) : int 0))
+(fn get ((x : int)) : int x)
+(open S)
+(fn late ((x : int)) : int x)
+(fn use ((x : int)) : int (+ (get x) (late x)))

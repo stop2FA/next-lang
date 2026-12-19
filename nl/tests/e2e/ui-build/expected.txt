@@ -1,0 +1,4 @@
+== start
+<div id="nl-app"><div id="clock"><p id="local">waiting for the clock</p></div></div>
+== ticked
+<div id="nl-app"><div id="clock"><p id="local">America/Chicago: 2026-05-20 05:00:00 -05:00</p><p id="weekday">Wednesday</p><p id="central">America/Chicago: 2026-05-20 05:00:00 -05:00</p><p id="tokyo">Asia/Tokyo: 2026-05-20 19:00:00 +09:00</p><p id="midnight">next midnight in 19:00:00</p></div></div>

@@ -1,0 +1,5 @@
+(val new : (-> (?level : {l : int | (> l 0)}) (sendable (-> unit a)) (mutex a)) (shim "Nl_rt.Guard.create"))
+(val with_lock : (-> (mutex a) (sendable (-> a (sendable r))) r) (shim "Nl_rt.Guard.with_lock"))
+(example (let ((m (Mutex.new (lambda (()) 1)))) (= (Mutex.with_lock m (lambda ((x : int)) (+ x 1))) 2)))
+(val swap_lock : (-> (mutex a) (sendable (-> a (tuple a (sendable r)))) r) (shim "Nl_rt.Guard.swap_lock"))
+(example (let ((m (Mutex.new ~level:1 (lambda (()) 1))) (r (Mutex.swap_lock m (lambda ((x : int)) (tuple (+ x 1) x)))) (now (Mutex.with_lock m (lambda ((x : int)) x)))) (and (= r 1) (= now 2))))

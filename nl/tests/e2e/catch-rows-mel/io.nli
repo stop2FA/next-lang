@@ -1,0 +1,2 @@
+(val to-int : (-> string (result int (| (Failure string)))) (shim "Stdlib.int_of_string") (catch Failure))
+(val print : (-> string unit) (shim "Stdlib.print_endline") (effect ambient))

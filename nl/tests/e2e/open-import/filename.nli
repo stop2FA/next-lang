@@ -1,0 +1,2 @@
+(val basename : (-> (s : string) string))
+(val dirname : (-> (s : string) string))

@@ -1,0 +1,6 @@
+(type (t a) opaque (shim "Nl_rt_eio.stream") sendable (audit "Eio.Stream wrapped with its capacity; add/take are domain-safe"))
+(val make : (-> {n : int | (> n 0)} (t (sendable a))) (shim "Nl_rt_eio.stream_make"))
+(val try-add? : (-> (t a) (sendable a) bool) (shim "Nl_rt_eio.stream_try_add"))
+(val try-take? : (-> (t a) (option a)) (shim "Nl_rt_eio.stream_try_take"))
+(example (let ((s (Stream.make 2)) (a1 (Stream.try-add? s 1)) (a2 (Stream.try-add? s 2)) (a3 (Stream.try-add? s 3)) (t1 (Stream.try-take? s)) (t2 (Stream.try-take? s)) (t3 (Stream.try-take? s))) (and a1 a2 (not a3) (= t1 (Some 1)) (= t2 (Some 2)) (= t3 None))))
+(val length : (-> (t a) int) (shim "Nl_rt_eio.stream_length"))

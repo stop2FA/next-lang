@@ -1,0 +1,10 @@
+opam-version: "2.0"
+name: "nl_rt"
+version: "0.0"
+synopsis: "nl_rt: the runtime library linked by OCaml code that nl emits"
+maintainer: "stop2FA"
+authors: [ "stop2FA" ]
+license: "MIT AND LGPL-2.0-only WITH OCaml-LGPL-linking-exception"
+depends: [ "ocaml" {>= "5.2"} "dune" {>= "3.8"} "base-unix" "yojson" "sexplib0" "qcheck-core" "domainslib" {>= "0.5.2"} "eio" {>= "1.0"} "eio_main" "pgx" {= "2.2"} "digestif" "kdf" "base64" "eqaf" "tls" {>= "2.0.3"} "tls-eio" {>= "2.0.3"} "x509" {>= "1.0.6"} "ca-certs" {>= "1.0.1"} "mirage-crypto-rng" {>= "1.2.0"} "ptime" {>= "1.2.0"} "domain-name" {>= "0.5.0"} "ipaddr" {>= "5.6.1"} "re" {>= "1.14.0"} "uri" ]
+depopts: [ "melange" ]
+build: [ "dune" "build" "-p" name "-j" jobs ]

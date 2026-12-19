@@ -1,0 +1,11 @@
+```ocaml
+type e = Empty | TooLong | NotANumber of string | OutOfRange of int
+
+let parse_age s =
+  if s = "" then Error Empty
+  else if String.length s > 3 then Error TooLong
+  else match int_of_string_opt s with
+    | None -> Error (NotANumber s)
+    | Some n -> if n > 150 then Error (OutOfRange n) else Ok n
+    | Some _ -> Error Unknown
+```

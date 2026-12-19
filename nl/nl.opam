@@ -1,0 +1,9 @@
+opam-version: "2.0"
+name: "nl"
+version: "0.0"
+synopsis: "nl: an LLM-first language with an s-expression surface that emits OCaml"
+maintainer: "stop2FA"
+authors: [ "stop2FA" ]
+license: "GPL-3.0-or-later"
+depends: [ "ocaml" {>= "5.2"} "dune" {>= "3.8"} "yojson" "digestif" "cmdliner" "base64" {with-test} "cohttp" {with-test} "cohttp-eio" {with-test} "http" {with-test} "uri" {with-test} "pcre" {with-test} "str" {with-test} "re" {>= "1.14.0"} ]
+build: [ "dune" "build" "-p" name "-j" jobs ]

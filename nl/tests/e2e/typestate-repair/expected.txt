@@ -1,0 +1,40 @@
+on_order
+unrecognised recalled
+hold key length 64
+one key per frame and part
+fr-101 (ana) ready to collect, price 2400, ref sn-chain
+fr-102 (bo) handed back unrepaired, price 9500: over budget by 3500
+no price (no such part): fr-103 (cy) still booked in
+fr-104 (dee) on the stand, price 5200, ref h-cassette, part on_order
+fr-105 (ana) handed back unrepaired, price 6500: discontinued, hold released
+fr-106 (bo) ready to collect, price 3000, ref sn-tyre
+supplier silent: fr-107 (cy) awaits the supplier, price 4100, margin 400
+no price (price list timed out): fr-108 (dee) still booked in
+fr-109 (eve) on the stand, price 3800, ref h-bb, part unrecognised recalled
+fr-110 (ana) handed back unrepaired, price 2000: trade account paused
+-- supplier --
+PRICE chain
+HOLD chain key fc09d0b325
+COLLECT h-chain
+PRICE wheel
+PRICE hub
+PRICE cassette
+HOLD cassette key b38151da7a
+COLLECT h-cassette
+PRICE derailleur
+HOLD derailleur key fd4fefd24d
+RELEASE h-derailleur
+PRICE tyre
+HOLD tyre key 628d76fcd2
+HOLD tyre key 628d76fcd2
+COLLECT h-tyre
+PRICE headset
+HOLD headset key f8a873a8c0
+HOLD headset key f8a873a8c0
+HOLD headset key f8a873a8c0
+PRICE dynamo
+PRICE bottom-bracket
+HOLD bottom-bracket key 68e9227d8e
+COLLECT h-bb
+PRICE saddle
+HOLD saddle key 2888be3cea

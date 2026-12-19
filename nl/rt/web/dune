@@ -1,0 +1,5 @@
+(library
+ (name nl_rt_web)
+ (public_name nl_rt.web)
+ (wrapped false)
+ (libraries nl_rt nl_rt.eio eio eio.unix yojson))

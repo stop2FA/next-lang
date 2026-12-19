@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "dialect": "mssql",
+  "tables": [
+    {
+      "name": "items",
+      "columns": [
+        {"name":"item_id","type":"int","null":false,"identity":true},
+        {"name":"kind_id","type":"int","null":false,"identity":false},
+        {"name":"name","type":"nvarchar","null":false,"identity":false},
+        {"name":"note","type":"nvarchar","null":true,"identity":false}
+      ],
+      "keys": [{"name":null,"kind":"pk","columns":["item_id"]}],
+      "fks": [{"name":null,"columns":["kind_id"],"table":"kinds","refcolumns":["kind_id"]}],
+      "checks": [],
+      "triggers": []
+    },
+    {
+      "name": "kinds",
+      "columns": [
+        {"name":"kind_id","type":"int","null":false,"identity":true},
+        {"name":"label","type":"varchar","null":false,"identity":false}
+      ],
+      "keys": [{"name":null,"kind":"pk","columns":["kind_id"]}],
+      "fks": [],
+      "checks": [],
+      "triggers": []
+    }
+  ]
+}

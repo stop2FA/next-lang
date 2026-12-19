@@ -1,0 +1,1 @@
+select room_id, label from dbo.rooms where hut_id = @hut and label <> N'warden''s'

@@ -1,0 +1,4 @@
+(type (t a) opaque (shim "Nl_rt.Lazy_cell.t") sendable (audit "Nl_rt.Lazy_cell: Stdlib.Mutex-guarded, forced at most once"))
+(val cell : (-> (sendable (-> unit (sendable a))) (t a)) (shim "Nl_rt.Lazy_cell.cell"))
+(val force : (-> (t a) a) (shim "Nl_rt.Lazy_cell.force"))
+(example (let ((n (Atomic.make 0)) (c (Lazy.cell (lambda (()) (do (Atomic.incr n) 7)))) (v1 (Lazy.force c)) (v2 (Lazy.force c))) (and (= v1 7) (= v2 7) (= (Atomic.get n) 1))))

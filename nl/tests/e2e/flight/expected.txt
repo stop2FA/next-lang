@@ -1,0 +1,20 @@
+renders 1 served 5 in-flight 0
+page /b
+renders 2
+page /a
+renders 2 length 2
+errors 5 cached 0 computes 1 in-flight 0
+page /e
+renders 1 cached 1
+distinct computes 3 got 3 length 3 in-flight 0
+abc
+length 1
+123456789
+length 1
+123456789
+computes 3 length 1
+v1
+find@99 hit v1
+find@100 miss
+v2
+computes 2 length 1

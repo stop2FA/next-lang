@@ -1,0 +1,8 @@
+(test "hidden: empty" (match (parse_age "") ((Error Empty) true) (_ false)))
+(test "hidden: too long" (match (parse_age "1234") ((Error TooLong) true) (_ false)))
+(test "hidden: too long letters" (match (parse_age "abcd") ((Error TooLong) true) (_ false)))
+(test "hidden: not a number" (match (parse_age "12a") ((Error (NotANumber s)) (= s "12a")) (_ false)))
+(test "hidden: negative is not a number" (match (parse_age "-5") ((Error (NotANumber s)) (= s "-5")) (_ false)))
+(test "hidden: out of range" (match (parse_age "151") ((Error (OutOfRange n)) (= n 151)) (_ false)))
+(test "hidden: upper bound" (match (parse_age "150") ((Ok n) (= n 150)) (_ false)))
+(test "hidden: leading zeros" (match (parse_age "007") ((Ok n) (= n 7)) (_ false)))

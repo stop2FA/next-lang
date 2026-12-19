@@ -1,0 +1,23 @@
+(type e (| Empty TooLong (NotANumber string) (OutOfRange int)))
+
+
+(fn digits_from ((s : string) (i : int) (acc : int)) : (option int)
+  (requires (and (>= i 0) (<= i (String.length s))))
+  (decreases (- (String.length s) i))
+  (if (>= i (String.length s))
+      (Some acc)
+      (match (String.get? s i)
+        (None None)
+        ((Some c)
+          (if (and (>= c '0') (<= c '9'))
+              (digits_from s (+ i 1) (+ (* acc 10) (- (Char.code c) 48)))
+              None)))))
+
+(fn parse_age ((s : string)) : (result int e)
+  (if (= (String.length s) 0)
+      (Error Empty)
+      (if (> (String.length s) 3)
+          (Error TooLong)
+          (match (digits_from s 0 0)
+            (None (Error (NotANumber s)))
+            ((Some n) (if (> n 150) (Error (OutOfRange n)) (Ok n)))))))

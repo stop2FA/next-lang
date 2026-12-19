@@ -1,0 +1,4 @@
+(val equal : (-> bool bool bool) (pure))
+(val compare : (-> bool bool int) (pure))
+(val to-string : (-> bool string) (pure))
+(val not : (-> bool bool) (pure))

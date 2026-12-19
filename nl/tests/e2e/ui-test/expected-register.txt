@@ -1,0 +1,8 @@
+== html
+<div><p class="banner"><span><b>Hello</b></span></p><div class="description"><span>Room 4. &lt;script&gt;alert(1)&lt;&#47;script&gt;</span></div><p class="spots">spots left: 4</p><button id="register" disabled>Register</button><p class="status">you are registered</p></div>
+== log
+fetch #1 POST /api/register?event=42
+click #register: disabled
+respond #1: not pending
+== world
+event 42: spots 4, you are registered

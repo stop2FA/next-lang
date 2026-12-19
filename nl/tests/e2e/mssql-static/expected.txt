@@ -1,0 +1,8 @@
+batch: declare @cap int = (select bunks from dbo.huts where hut_id = 3);
+insert into dbo.holds (night, party_id, note) values (@p1, @p2, @p3);
+select cast(scope_identity() as int) as hold_id, @cap - (select count(*) from dbo.holds where night = @p1) as bunks_left
+batch params: night,party,note
+read: select party_id, size, note, deposit, dog from dbo.parties where leader = @p1 and booked_at > @p2 and note <> N'warden''s @desk'
+read params: leader,after
+write: update [dbo].[holds] set [party_id] = @p1 where [party_id] = @p2 and @p2 <> @p1
+write params: keep,drop

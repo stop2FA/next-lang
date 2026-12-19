@@ -1,0 +1,4 @@
+(type params (record (room-id : int) (heads : int) (held-until : string)))
+(type row (record (free-before : (option int)) (held : (option int))))
+(type conflict (| Pk-rooms))
+(val query : (Mssql.query params row (Sql.write conflict)))

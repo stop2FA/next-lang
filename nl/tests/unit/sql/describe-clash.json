@@ -1,0 +1,7 @@
+{"describe_at": "2026-01-01T00:00:00Z", "database": "blog",
+ "queries": [
+  {"file": "blog/posts.sql", "name": "blog-posts", "text": "select 1 as one", "mode": "read", "target": null,
+   "params": [], "columns": [{"name": "one", "typname": "int4", "notnull": false, "modifier": -1}], "conflicts": []},
+  {"file": "blog_posts.sql", "name": "blog-posts", "text": "select 2 as two", "mode": "read", "target": null,
+   "params": [], "columns": [{"name": "two", "typname": "int4", "notnull": false, "modifier": -1}], "conflicts": []}
+ ]}

@@ -1,0 +1,4 @@
+ok echo: a remaining 4
+ok echo: b remaining 1
+error quota exhausted: Paid.chat remaining 1
+ok echo: d remaining 4

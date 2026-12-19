@@ -1,0 +1,2 @@
+(type cb opaque (shim "unit -> int"))
+(type pr opaque (shim "int * int"))

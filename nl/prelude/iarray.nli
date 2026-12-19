@@ -1,0 +1,8 @@
+(val length : (-> (a : (iarray e)) {n : int | (= n (alen a))}) (shim "Nl_rt.Iarray.length") (pure))
+(val get! : (-> (a : (iarray e)) (i : {i : int | (and (<= 0 i) (< i (alen a)))}) e) (shim "Nl_rt.Iarray.get"))
+(val get? : (-> (a : (iarray e)) (i : int) {o : (option e) | (=> (is-Some o) (and (<= 0 i) (< i (alen a))))}) (shim "Nl_rt.Iarray.get_opt"))
+(example (= (Iarray.get? (Iarray.of_list [1]) 1) None))
+(val of_list : (-> (l : (list a)) {r : (iarray a) | (= (alen r) (len l))}) (shim "Nl_rt.Iarray.of_list") (pure))
+(val init : (-> (n : int) (f : (-> int a)) {r : (iarray a) | (= (alen r) n)}) (shim "Nl_rt.Iarray.init"))
+(val to_list : (-> (iarray a) (list a)) (shim "Nl_rt.Iarray.to_list") (pure))
+(example (= (Iarray.to_list (Iarray.of_list [1 2])) [1 2]))

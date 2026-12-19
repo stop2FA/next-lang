@@ -1,0 +1,5 @@
+(val cache : (Hashtbl.t string int) (Hashtbl.create 16))
+(fn h ((u : unit)) : int (Hashtbl.length cache))
+(fn g ((u : unit)) : int (h u))
+(fn f ((u : unit)) : int (g u))
+(fn run ((pool : Par.pool)) : (list int) (Par.map pool f [() ()]))

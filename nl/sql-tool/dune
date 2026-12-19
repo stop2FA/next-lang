@@ -1,0 +1,5 @@
+(executable
+ (name nl_sql)
+ (public_name nl-sql)
+ (package nl-sql)
+ (libraries nl pgx pgx_unix cmdliner yojson unix nl_rt nl_rt.sql nl_rt.mssql nl_rt.eio eio eio_main))

@@ -1,0 +1,3 @@
+(type t opaque sendable (audit "Zarith Z.t is immutable; all operations allocate fresh values"))
+(val of_int : (-> int t) sendable (audit "pure; no global state"))
+(val mul : (-> t t t) sendable (audit "pure; no global state"))

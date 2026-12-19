@@ -1,0 +1,13 @@
+(module C
+  (sig (type t)
+    (measure q ((c : t)) : int)
+    (invariant ((c : t)) (<= 0 (q c)))
+    (val mk : (-> (u : unit) t))
+    (val dec : (-> (c : t) unit))
+    (val get : (-> (c : t) {r : int | (= r (q c))})))
+  (type t (record (mutable left : int)))
+  (measure q ((c : t)) : int (match c ({left} left)))
+  (fn mk ((u : unit)) : t {left 0})
+  (fn dec ((c : t)) : unit (set! (. c left) -1))
+  (fn get ((c : t)) : {r : int | (= r (q c))} (. c left)))
+(fn main ((u : unit)) : int (let ((c (C.mk ()))) (do (C.dec c) (/ 10 (+ (C.get c) 1)))))

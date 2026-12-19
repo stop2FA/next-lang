@@ -1,0 +1,5 @@
+(fn spin2 ((x : int)) : int (partial "diverges") (spin2 x))
+(fn first ((l : {l : (list a) | (> (len l) 0)})) : a (match l ((:: h t) h) ([] (unreachable))))
+(lemma bad ((fs : {l : (list (-> int int)) | (> (len l) 0)})) (ensures true)
+  (let ((k (Result.fold (first fs) (first fs) (Ok 0)))) ()))
+(fn boom ((n : int)) : int (let ((l [spin2])) (do (bad l) 0)))

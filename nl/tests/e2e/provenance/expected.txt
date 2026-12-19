@@ -1,0 +1,4 @@
+200 &lt;user&#47;42&gt;<hr> /users?id=42&q=a%20b%26c
+400 bad path
+404 no such user 4%0d2
+secret ok

@@ -1,0 +1,5 @@
+(type post-in (record (post : int) (author : string)))
+(fn post-in-to-sql ((x : post-in)) : (list (tuple string Sql.value))
+  [(tuple "post" (Sql.of-int (. x post))) (tuple "author" (Sql.of-string (. x author)))])
+(val q : (Sql.query post-in unit Sql.read)
+  (Sql.read-query "select * from posts where id = @post" post-in-to-sql Sql.no-rows))

@@ -1,0 +1,8 @@
+; nl test builds emitted projects against the installed nl_rt, so the cram tests depend on it too
+(cram (deps %{bin:nl} (package nl_rt)))
+
+; mssql.t runs nl-sql describe in its dry-run mode, which prints the plan and opens no connection
+(cram (applies_to mssql) (deps %{bin:nl-sql}))
+
+; migrate.t runs nl-sql migrate plan; its status/apply lines are pure refusals before any connection
+(cram (applies_to migrate) (deps %{bin:nl-sql}))

@@ -1,0 +1,5 @@
+(type pos {v : int | (> v 0)})
+(type (box a) (record (item : a)))
+(fn mk ((u : unit)) : (box (-> (x : int) pos)) {item (lambda ((x : int)) 1)})
+(fn use ((u : unit)) : int (match (mk ()) ({item} (/ 10 (item 5)))))
+(test "t" (= (use ()) 1))

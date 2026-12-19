@@ -1,0 +1,19 @@
+find? "hello" "ll" Some 2
+find? "abc" "" Some 0
+find? "" "" Some 0
+find? "ab" "abc" None
+find? "abc" "bc" Some 1
+find? "abab" "ab" Some 0
+find? "a-b-c" "x" None
+replace_all "a.b.c" "." "-" "a-b-c"
+replace_all "abc" "" "x" "abc"
+replace_all "aaa" "aa" "b" "ba"
+replace_all "aa" "a" "aa" "aaaa"
+replace_all "path/to/file" "/" "::" "path::to::file"
+replace_all "xab" "ab" "" "x"
+split_on "," "a,,b" [<a>|<>|<b>]
+split_on "" "abc" [<abc>]
+split_on "," "" [<>]
+split_on "::" "a::b::" [<a>|<b>|<>]
+split_on "aa" "aaa" [<>|<a>]
+pipeline k=1+k=2+k=3

@@ -1,0 +1,1 @@
+(type (e a) (gadt (Int ((n : int)) (e int))))

@@ -1,0 +1,13 @@
+{"x":1,"y":2}
+["Circle",3.0]
+["Rect",1.0,2.5]
+["Red"]
+["Node",["Node",["Leaf"],1,["Leaf"]],2,["Leaf"]]
+{"n":"srv","retries":5}
+{"o":4,"t":[1,true],"l":["a","b"],"a":[1.5],"r":["Error","bad"],"u":null,"c":"z","b":false}
+true
+true
+true
+true
+true
+a 3
