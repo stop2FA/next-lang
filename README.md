@@ -76,6 +76,21 @@ OCAMLPATH=<checkout>/nl/_build/install/default/lib nl build --native main.nl --o
 - End to end: `bash nl/tests/e2e/run.sh` (it builds each case outside the workspace against the checkout's own
   runtime).
 
+## Known limitations
+
+- Macro hygiene in emitted code. `nl check` resolves a name written in a macro template where the macro is
+  defined (spec 08 §2.3). The emitter prints the name as text, and OCaml then resolves it where the macro is
+  used. If the use site has its own binding of that name (a parameter, a `let`, a module item, an `(open ..)`,
+  a constructor or a record field of the same name), the emitted program can use that binding instead.
+  `nl check` reports no error for such a program, and what it proved is about the program it resolved, not
+  about the emitted one. Example: a top-level `(val one : int 5)`, a macro whose template is `(+ y one)`, and
+  a use of the macro inside a function that has a parameter named `one`. Until this is fixed in the emitter,
+  do not use a macro where a name its template writes is also bound at the use site.
+- A refined type declared in a functor body is not enforced on values built through an application of that
+  functor. A violation shows only at run time.
+- The payload of a variant constructor of an imported `.nli` type is not checked against a refined alias
+  in its declaration.
+
 ## Licence
 
 The compiler, checker and tools (`nl/bin`, `nl/lib`, `nl/gen`, `nl/sql-tool` and the tests) are under
