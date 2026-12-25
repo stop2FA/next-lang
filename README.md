@@ -90,6 +90,9 @@ OCAMLPATH=<checkout>/nl/_build/install/default/lib nl build --native main.nl --o
   functor. A violation shows only at run time.
 - The payload of a variant constructor of an imported `.nli` type is not checked against a refined alias
   in its declaration.
+- GPU compute is not built yet, and the spec does not describe it yet. First-class GPU support is a goal of
+  the alpha release, in two forms: code that offloads a computation to the GPU explicitly, and a compiler that
+  recognises a computation that fits and offloads it. Today parallel code runs on CPU domains (spec 07).
 
 ## Licence
 
