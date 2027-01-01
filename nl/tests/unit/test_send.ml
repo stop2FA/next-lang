@@ -188,6 +188,22 @@ let init () =
           Run.contains d.message "the closure passed to Mutex.with_lock captures";
           Run.eq ~show:(String.concat "; ") (titles d) [ "do IO outside `Mutex.with_lock`; the lock body is sendable" ]
       | _ -> failwith ("codes: " ^ show_codes (codes src)));
+  Run.register "send: a partial application through a type variable is local" (fun () ->
+      let prog arg =
+        "(fn apply ((f : (-> a b)) (x : a)) : b (f x))\n\
+         (fn bump ((r : (ref int)) (i : int)) : int (do (set! r (+ (deref r) 1)) i))\n\
+         (fn go ((pool : Par.pool)) : int\n\
+        \  (let ((r (ref 0))) (do (let ((_ (Par.map pool " ^ arg ^ " [1 2 3]))) ()) (deref r))))\n\
+         (fn main ((env : Eio.env)) : unit (let ((_ (Par.with_pool env 2 go))) ()))"
+      in
+      typed (prog "(apply bump r)");
+      (match send_diags (prog "(apply bump r)") with
+      | [] -> failwith "accepted: the applied function carries the ref to the pool's domains"
+      | _ -> ());
+      ignore (only "send/unsendable-capture" (prog "(lambda ((i : int)) (bump r i))"));
+      (* a full application through a type variable keeps its mode *)
+      Run.eq ~show:show_codes (codes (prog "(apply (lambda ((n : int)) (lambda ((i : int)) (+ n i))) 1)")) [];
+      Run.eq ~show:show_codes (codes (prog "(lambda ((i : int)) (+ i 1))")) []);
   Run.register "send: Eio.Flight.get inside Mutex.with_lock is unsendable-capture" (fun () ->
       let src =
         "(val fl : (Eio.Flight.t string int string) (Eio.Flight.make ~cap:4 ()))\n\

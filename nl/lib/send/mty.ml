@@ -265,11 +265,13 @@ let bind s i =
     match (s, i) with
     | Var (id, _), _ -> if List.mem_assoc id acc then acc else (id, i) :: acc
     | Arrow (_, [], _), _ | _, Arrow (_, [], _) -> ill_formed ()
-    | Arrow (ms, ps, rs), Arrow (mi, pi, ri) ->
+    | Arrow (ms, ps, rs), Arrow (_, pi, ri) ->
         let k = min (List.length ps) (List.length pi) in
         let acc = List.fold_left2 go acc (take k ps) (take k pi) in
         let rs = match drop k ps with [] -> rs | ps -> Arrow (ms, ps, rs) in
-        let ri = match drop k pi with [] -> ri | pi -> Arrow (mi, pi, ri) in
+        (* the instance applied to fewer arguments than it takes: the remainder holds those arguments, so it is
+           Local, as in [le] (keeping its own mode let `(apply bump r)` carry a ref into a sendable function) *)
+        let ri = match drop k pi with [] -> ri | pi -> Arrow (Local, pi, ri) in
         go acc rs ri
     | Con (p, xs), Con (q, ys) when p = q && List.length xs = List.length ys -> List.fold_left2 go acc xs ys
     | Tuple xs, Tuple ys when List.length xs = List.length ys -> List.fold_left2 go acc xs ys
